@@ -22,8 +22,7 @@ import {
 } from '~/components/ui/card'
 import { Input } from '~/components/ui/input'
 import { Label } from '~/components/ui/label'
-
-type SettingItem = { key: string; value: string }
+import type { Setting } from '~/types'
 
 export const Route = createFileRoute('/settings')({
   component: SettingsPage,
@@ -39,7 +38,7 @@ function SettingsPage() {
     queryFn: async () => {
       const res = await fetch('/api/settings')
       if (!res.ok) throw new Error('Failed to load settings')
-      return res.json() as Promise<SettingItem[]>
+      return res.json() as Promise<Setting[]>
     },
   })
 
@@ -160,7 +159,7 @@ function SettingRow({
   setting,
   onDelete,
 }: {
-  setting: SettingItem
+  setting: Setting
   onDelete: (key: string) => void
 }) {
   return (

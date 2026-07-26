@@ -20,13 +20,7 @@ import {
   CardHeader,
   CardTitle,
 } from '~/components/ui/card'
-
-type FileItem = {
-  key: string
-  size: number
-  uploaded: string
-  httpMetadata?: { contentType?: string }
-}
+import type { FileItem } from '~/types'
 
 export const Route = createFileRoute('/files')({
   component: FilesPage,

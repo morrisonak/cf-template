@@ -35,10 +35,5 @@
 			"binding": "KV",
 			"id": "26518db2e8d3496386c3eb446d0d4fee"
 		}
-	],
-	// Environment variables
-	"vars": {
-		"ENVIRONMENT": "development",
-		"DOMAIN": "cf-template.jmorrison.workers.dev"
-	}
+	]
 }

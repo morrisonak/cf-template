@@ -58,7 +58,10 @@ src/
 │   └── ui/               # Shadcn UI components
 ├── lib/utils.ts          # cn() utility
 ├── styles/app.css        # Tailwind v4 theme
-└── utils/cloudflare.ts   # getDB(), getBucket(), getKV() binding helpers
+├── types.ts              # Shared API types (Post, FileItem, Setting)
+└── utils/
+    ├── cloudflare.ts     # getDB(), getBucket(), getKV() binding helpers
+    └── api.ts            # handleApi() error wrapper + input validation helpers
 migrations/               # D1 SQL migrations
 ```
 
@@ -175,6 +178,27 @@ curl -X POST https://your-worker.workers.dev/api/settings \
 # Get all settings
 curl https://your-worker.workers.dev/api/settings
 ```
+
+## Security Notes
+
+The demo endpoints ship **without authentication**: anyone who finds your deployed URL can create posts, upload files (10MB each) to your R2 bucket, and write KV entries. That's fine for trying the template out, but add auth (or delete the demo routes) before using it for anything real.
+
+A minimal guard using a Worker secret looks like this:
+
+```ts
+// wrangler secret put API_TOKEN, then inside a handler:
+import { env } from 'cloudflare:workers'
+
+if (request.headers.get('Authorization') !== `Bearer ${(env as Env).API_TOKEN}`) {
+  return Response.json({ error: 'Unauthorized' }, { status: 401 })
+}
+```
+
+Protections that are already built in:
+
+- Uploaded files are served with `Content-Disposition: attachment` and `X-Content-Type-Options: nosniff` unless their content type is on an inline-safe allowlist (images, PDF, plain text, audio/video), so uploaded HTML or SVG can't run scripts on your origin.
+- The file API only reaches keys under the `uploads/` prefix; the rest of the bucket is not exposed.
+- All SQL uses bound parameters, and every JSON body is validated before use (malformed input returns a 400, not a 500).
 
 ## License
 

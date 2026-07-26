@@ -50,7 +50,9 @@ src/
 ├── lib/
 │   └── utils.ts          # cn() utility
 ├── styles/app.css        # Tailwind v4 theme
+├── types.ts              # Shared API types (Post, FileItem, Setting)
 └── utils/
+    ├── api.ts            # handleApi() error wrapper + validation helpers
     ├── cloudflare.ts     # getDB(), getBucket(), getKV()
     └── seo.ts
 migrations/               # D1 SQL migrations
@@ -60,21 +62,28 @@ migrations/               # D1 SQL migrations
 
 Use `createFileRoute` with `server.handlers` for REST endpoints. Page components use `fetch()` + TanStack Query (`useQuery`/`useMutation`) to call these.
 
+Wrap every handler body in `handleApi()` from `~/utils/api` and validate inputs with its helpers (`readJson`, `requireString`, `optionalString`, `requireId`). Throw `ApiError(message, status)` for client errors; anything else becomes a logged 500 with a generic message. Note: wrap the *body* (`GET: (ctx) => handleApi(async () => ...)`), not the handler function itself — TanStack's handler ctx type is invariant, so a function-wrapping HOF won't typecheck.
+
 ```ts
 import { createFileRoute } from '@tanstack/react-router'
+import { ApiError, handleApi, readJson, requireString } from '~/utils/api'
 
 export const Route = createFileRoute('/api/example')({
   server: {
     handlers: {
-      GET: async ({ request }) => Response.json({ message: 'Hello' }),
-      POST: async ({ request }) => {
-        const body = await request.json()
-        return Response.json(body, { status: 201 })
-      },
+      GET: () => handleApi(async () => Response.json({ message: 'Hello' })),
+      POST: ({ request }) =>
+        handleApi(async () => {
+          const body = await readJson(request)          // 400 on malformed JSON
+          const name = requireString(body.name, 'name') // 400 if missing/empty
+          return Response.json({ name }, { status: 201 })
+        }),
     },
   },
 })
 ```
+
+Shared response types (`Post`, `FileItem`, `Setting`) live in `src/types.ts` — import them in both API routes and pages instead of redeclaring.
 
 ### Important: Avoid parent-child route nesting for API routes
 

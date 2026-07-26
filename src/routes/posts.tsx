@@ -24,14 +24,7 @@ import {
 import { Input } from '~/components/ui/input'
 import { Label } from '~/components/ui/label'
 import { Textarea } from '~/components/ui/textarea'
-
-type Post = {
-  id: number
-  title: string
-  content: string | null
-  created_at: string
-  updated_at: string
-}
+import type { Post } from '~/types'
 
 export const Route = createFileRoute('/posts')({
   component: PostsPage,
