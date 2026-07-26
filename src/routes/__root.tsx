@@ -16,6 +16,9 @@ import { NotFound } from '~/components/NotFound'
 import { ThemeProvider } from '~/components/theme-provider'
 import { ThemeToggle } from '~/components/theme-toggle'
 import { MobileNav } from '~/components/mobile-nav'
+import { GitHubIcon } from '~/components/github-icon'
+import { Button } from '~/components/ui/button'
+import { siteConfig } from '~/lib/site'
 import appCss from '~/styles/app.css?url'
 import { seo } from '~/utils/seo'
 
@@ -38,8 +41,8 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       ...seo({
-        title: 'CF Template | TanStack Start + Cloudflare',
-        description: 'A full-stack template with TanStack Start, Shadcn UI, Cloudflare Workers, D1, R2, and KV.',
+        title: siteConfig.title,
+        description: siteConfig.description,
       }),
     ],
     links: [
@@ -130,6 +133,16 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               </Link>
             </div>
             <div className="flex items-center gap-2">
+              <Button variant="ghost" size="icon" asChild>
+                <a
+                  href={siteConfig.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View source on GitHub"
+                >
+                  <GitHubIcon className="w-5 h-5" />
+                </a>
+              </Button>
               <ThemeToggle />
               <MobileNav />
             </div>

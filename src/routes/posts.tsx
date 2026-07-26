@@ -25,8 +25,15 @@ import { Input } from '~/components/ui/input'
 import { Label } from '~/components/ui/label'
 import { Textarea } from '~/components/ui/textarea'
 import type { Post } from '~/types'
+import { seo } from '~/utils/seo'
 
 export const Route = createFileRoute('/posts')({
+  head: () => ({
+    meta: seo({
+      title: 'Posts | CF Template',
+      description: 'Full CRUD demo backed by Cloudflare D1.',
+    }),
+  }),
   component: PostsPage,
 })
 

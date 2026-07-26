@@ -21,8 +21,15 @@ import {
   CardTitle,
 } from '~/components/ui/card'
 import type { FileItem } from '~/types'
+import { seo } from '~/utils/seo'
 
 export const Route = createFileRoute('/files')({
+  head: () => ({
+    meta: seo({
+      title: 'Files | CF Template',
+      description: 'Drag & drop file uploads backed by Cloudflare R2.',
+    }),
+  }),
   component: FilesPage,
 })
 

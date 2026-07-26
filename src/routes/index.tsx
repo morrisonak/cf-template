@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Button } from '~/components/ui/button'
+import { GitHubIcon } from '~/components/github-icon'
+import { siteConfig } from '~/lib/site'
 
 export const Route = createFileRoute('/')({
   component: Home,
@@ -29,6 +31,12 @@ function Home() {
               File Uploads
             </Button>
           </Link>
+          <Button variant="outline" size="lg" asChild>
+            <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">
+              <GitHubIcon className="w-5 h-5 mr-2" />
+              View on GitHub
+            </a>
+          </Button>
         </div>
       </section>
 

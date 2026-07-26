@@ -23,8 +23,15 @@ import {
 import { Input } from '~/components/ui/input'
 import { Label } from '~/components/ui/label'
 import type { Setting } from '~/types'
+import { seo } from '~/utils/seo'
 
 export const Route = createFileRoute('/settings')({
+  head: () => ({
+    meta: seo({
+      title: 'Settings | CF Template',
+      description: 'Key-value settings and TTL cache demo backed by Cloudflare KV.',
+    }),
+  }),
   component: SettingsPage,
 })
 

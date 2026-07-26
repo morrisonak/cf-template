@@ -1,3 +1,5 @@
+import { siteConfig } from '~/lib/site'
+
 export function seo({
   title,
   description,
@@ -15,11 +17,15 @@ export function seo({
     { name: 'keywords', content: keywords },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },
-    { name: 'twitter:card', content: 'summary_large_image' },
+    // A large-image card without an image renders broken previews
+    { name: 'twitter:card', content: image ? 'summary_large_image' : 'summary' },
     { name: 'twitter:image', content: image },
-    { name: 'og:title', content: title },
-    { name: 'og:description', content: description },
-    { name: 'og:image', content: image },
+    // Open Graph tags must use `property`, not `name`, or scrapers ignore them
+    { property: 'og:type', content: 'website' },
+    { property: 'og:site_name', content: siteConfig.name },
+    { property: 'og:title', content: title },
+    { property: 'og:description', content: description },
+    { property: 'og:image', content: image },
   ]
 
   return tags.filter((tag) => {

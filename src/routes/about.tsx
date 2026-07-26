@@ -1,6 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { seo } from '~/utils/seo'
+import { siteConfig } from '~/lib/site'
 
 export const Route = createFileRoute('/about')({
+  head: () => ({
+    meta: seo({
+      title: 'About | CF Template',
+      description: 'The stack and demo features behind this Cloudflare Workers template.',
+    }),
+  }),
   component: About,
 })
 
@@ -11,6 +19,16 @@ function About() {
         <h1 className="text-4xl font-bold">About</h1>
         <p className="text-lg text-muted-foreground">
           This is a full-stack Cloudflare Workers template built with TanStack Start and Shadcn UI.
+          The source is available on{' '}
+          <a
+            href={siteConfig.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground underline underline-offset-4 hover:text-primary"
+          >
+            GitHub
+          </a>
+          .
         </p>
       </section>
 
