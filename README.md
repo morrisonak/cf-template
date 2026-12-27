@@ -2,6 +2,8 @@
 
 Full-stack template with TanStack Start, TanStack Query, Shadcn UI, and Cloudflare Workers (D1, R2, KV) — with GitHub Actions CI/CD included.
 
+[Open the live app](https://cf-template.jmorrison.workers.dev/)
+
 ## Features
 
 - **Posts CRUD** (`/posts`) — D1 serverless SQLite with a complete REST API example
@@ -25,7 +27,7 @@ Full-stack template with TanStack Start, TanStack Query, Shadcn UI, and Cloudfla
 
 ```bash
 # Install dependencies (also generates Cloudflare binding types)
-bun install
+bun install --frozen-lockfile
 
 # Apply database migrations locally
 bun run db:migrate
